@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>舒晨俊 · 机器人运动控制与具身智能作品集</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #161f32;
+      --border: #263248;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .hero-left { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid rgba(56, 189, 248, 0.45);
+    }
+    .hero h1 { font-size: 26px; font-weight: 700; color: #f8fafc; margin-bottom: 4px; }
+    .hero .subtitle { color: #cbd5e1; font-size: 14px; margin-bottom: 8px; }
+    .hero .meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(135px, 1fr));
+      gap: 10px;
+    }
+    .stat {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .stat .val { font-size: 16px; font-weight: 700; color: var(--accent); }
+    .stat .lbl { font-size: 12px; color: var(--muted); }
+
+    /* Filter bar */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .tab {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab:hover { border-color: var(--accent); color: #f8fafc; }
+    .tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Section */
+    .section { margin-bottom: 36px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+    .section-head h2 { font-size: 20px; font-weight: 700; color: #f8fafc; }
+    .section-head span { font-size: 13px; color: var(--muted); }
+
+    /* Grid & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 540px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .media-wrap {
+      background: #020617;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .media-wrap video,
+    .media-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .media-wrap img.zoomable { cursor: zoom-in; }
+    .card-body {
+      padding: 16px 18px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .card h3 { font-size: 16px; font-weight: 600; color: #f8fafc; }
+    .season-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tag-27 { background: var(--accent-soft); color: var(--accent); }
+    .tag-26 { background: var(--amber-soft); color: var(--amber); }
+    .tag-sim { background: var(--green-soft); color: var(--green); }
+
+    .card p { font-size: 13.5px; color: #cbd5e1; }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .pill {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 8px;
+    }
+
+    /* Awards & Summary */
+    .awards-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .awards-box h4 { font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .awards-box p { font-size: 13.5px; color: #cbd5e1; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-left">
+        <img class="avatar" src="images/avatar.jpg" alt="舒晨俊" />
+        <div>
+          <h1>舒晨俊 · 机器人运动控制与具身智能作品集</h1>
+          <div class="subtitle">长沙理工大学 · 机器人工程（2028 届本科） | 强化学习 · MPC / WBC · 状态估计 · 嵌入式实时控制</div>
+          <div class="meta">
+            <span>📞 19145914525</span>
+            <span>✉️ 443002340@qq.com</span>
+            <span>📍 长沙（支持线上远程）</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="val">13,149+ iter</div>
+          <div class="lbl">轮腿 RL 200mm 台阶盲走</div>
+        </div>
+        <div class="stat">
+          <div class="val">50/250/1kHz</div>
+          <div class="lbl">STM32H7 三层 MPC + WBC</div>
+        </div>
+        <div class="stat">
+          <div class="val">0.54° / +0.0 ms</div>
+          <div class="lbl">2027 云台端到端跟踪</div>
+        </div>
+        <div class="stat">
+          <div class="val">7 项省/国奖</div>
+          <div class="lbl">RM 2025–2026 两赛季</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Category Filter -->
+    <nav class="tabs" aria-label="项目分类筛选">
+      <button class="tab active" data-filter="all">全部演示 (10)</button>
+      <button class="tab" data-filter="locomotion">足式 / 轮腿运控与强化学习</button>
+      <button class="tab" data-filter="vision">视觉自瞄与云台联调（2026 → 2027 演进）</button>
+      <button class="tab" data-filter="infantry">半舵步兵整车与台架</button>
+    </nav>
+
+    <!-- Section 1: Locomotion & RL -->
+    <section class="section" data-category="locomotion">
+      <div class="section-head">
+        <h2>01 · 足式与轮腿机器人强化学习、MPC/WBC 与真机测试</h2>
+        <span>2026.08 – 2026.12 | MuJoCo Warp / C++17 / Linux / STM32H723</span>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="media-wrap">
+            <video controls preload="metadata" playsinline src="videos/rl_wheelleg_sim.mp4"></video>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>串联轮腿强化学习崎岖台阶盲走（MuJoCo mjlab）</h3>
+              <span class="season-tag tag-27">2027 赛季 · RL</span>
+            </div>
+            <p>基于 PyTorch + rsl_rl + MuJoCo Warp 搭建非对称 Actor-Critic 框架：Actor 仅用 4 帧本体感知历史（104 维，支持 ONNX 导出校验），Critic 接入局部高程图与接触力（225 维）。单卡迭代 13,149+ 次，实现 200 mm 单级/连续台阶与 24° 斜坡稳定盲走，同步搭建了宇树 Go2 四足与四足麦轮狗并行训练环境。</p>
+            <div class="pills">
+              <span class="pill">PPO / 非对称 AC</span>
+              <span class="pill">200mm 台阶盲走</span>
+              <span class="pill">ONNX 导出校验</span>
+              <span class="pill">键鼠推拉抗扰</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="media-wrap">
+            <video controls preload="metadata" playsinline src="videos/bili_mujoco_flyslope.mp4"></video>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>四足轮足狗 MuJoCo MPC + WBC 飞坡仿真</h3>
+              <span class="season-tag tag-sim">MPC + WBC</span>
+            </div>
+            <p>在 MuJoCo 环境下验证四足轮足狗的 MPC + WBC 全身协同控制架构（控制步长 2.0 ms），完成 1.5 m/s 高速冲坡、腾空姿态保持与落地冲击缓冲控制。</p>
+            <div class="pills">
+              <span class="pill">Wheeldog</span>
+              <span class="pill">MPC + WBC</span>
+              <span class="pill">2.0 ms 控制步长</span>
+              <span class="pill">MuJoCo</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="media-wrap">
+            <video controls preload="metadata" playsinline src="videos/wheelleg_real_arena.mp4"></video>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>串联轮腿实车盲上台阶测试</h3>
+              <span class="season-tag tag-27">2027 赛季 · 真机</span>
+            </div>
+            <p>串联轮腿真机在无外部视觉高程感知条件下完成盲上台阶与越障测试。底层基于 STM32H723 落地三层多速率控制架构：外环 50 Hz 14 态 3D 非线性 CentroidalMpc（RTI-SQP）→ 中环 250 Hz 13 态变步长 LTV 统一耦合 UnifiedMpc → 内环 1 kHz 6-DoF ADMM SOCP WBC（2D 摩擦锥 + 五连杆 VMC 多边形 + 在线 RLS 母线功率凸分配），0.70g 高速 S 弯实现 0 ms 抬轮与摩擦圆比 1.00。</p>
+            <div class="pills">
+              <span class="pill">实车盲上台阶</span>
+              <span class="pill">50Hz/250Hz MPC</span>
+              <span class="pill">1 kHz ADMM WBC</span>
+              <span class="pill">0.70g S弯 0抬轮</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Vision Autoaim 2027 vs 2026 -->
+    <section class="section" data-category="vision">
+      <div class="section-head">
+        <h2>02 · 视觉自瞄算法演进与轮腿云台实车联调（2026 → 2027）</h2>
+        <span>13 维自适应 EKF · RK4 弹道 · 55 Hz 扭振抑制</span>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="media-wrap">
+            <video controls preload="metadata" playsinline src="videos/vision_2027_web_sim.mp4"></video>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>2027 赛季自瞄实时仿真与 3D 数字孪生重建（WebViewer 实录）</h3>
+              <span class="season-tag tag-27">2027 赛季 · 仿真闭环</span>
+            </div>
+            <p>自研 WebViewer 实时遥测与 3D 数字孪生界面实录：左上为 100 FPS 相机感知、动态聚焦 ROI 与 EKF 装甲板重投影，右上为 Three.js 3D 整车位姿/弹道/受击点重建，左下为云台实时锯齿跟踪曲线与开火窗口。面对 ω ≈ 7.4 rad/s 匀速小陀螺步兵，实测仿真实际命中率 89.8%（1464/1630）、跟踪 RMS 1.14°、开火占空比 75%+。</p>
+            <div class="pills">
+              <span class="pill">13 维 UVL EKF</span>
+              <span class="pill">3D 数字孪生重建</span>
+              <span class="pill">命中率 89.8%</span>
+              <span class="pill">RMS 1.14°</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="media-wrap">
+            <img class="zoomable" src="images/vision_2027_tracking_plot.png" alt="2027 云台实车轨迹跟随曲线" onclick="openLightbox(this.src)" />
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>2027 赛季轮腿云台全链路实车跟踪曲线（点击放大）</h3>
+              <span class="season-tag tag-27">2027 赛季 · 实测</span>
+            </div>
+            <p>端到端辨识云台闭环传函，定位并避开同步带 55 Hz 柔性扭振模态，切回板载 IMU 世界系反馈并标定 4.0 ms 相机延迟：端到端中位误差由 1.49° 降至 0.54°、端到端滞后 +0.0 ms、Pitch 跟踪 RMS 由 1.41° 降至 0.42°，EKF 0 发散。</p>
+            <div class="pills">
+              <span class="pill">55 Hz 扭振抑制</span>
+              <span class="pill">端到端滞后 +0.0 ms</span>
+              <span class="pill">中位误差 0.54°</span>
+              <span class="pill">Pitch RMS 0.42°</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="media-wrap">
+            <video controls preload="metadata" playsinline src="videos/vision_2026_real.mp4"></video>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>2026 赛季步兵自瞄击打靶车</h3>
+              <span class="season-tag tag-26">2026 赛季 · 实车</span>
+            </div>
+            <p>2026 赛季半舵步兵实车视觉自瞄测试录像：针对高速旋转小陀螺靶车完成装甲板识别、状态估计与动态跟随发弹验证，为 2027 赛季重构 13 维自适应 EKF 与概率火控提供了实车基线。</p>
+            <div class="pills">
+              <span class="pill">2026 实车基线</span>
+              <span class="pill">小陀螺跟随</span>
+              <span class="pill">实弹测试</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="media-wrap">
+            <video controls preload="metadata" playsinline src="videos/vision_2026_outpost.mp4"></video>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>2026 赛季步兵实车自瞄打前哨站</h3>
+              <span class="season-tag tag-26">2026 赛季 · 实车</span>
+            </div>
+            <p>2026 赛季场地前哨站旋转目标自瞄实测录像，验证远距离弹道补偿与云台低频跟踪稳定性（2027 赛季已进一步针对三板前哨站新增在线高度差状态建模与最大 DPS 火控）。</p>
+            <div class="pills">
+              <span class="pill">前哨站自瞄</span>
+              <span class="pill">弹道补偿</span>
+              <span class="pill">场地实测</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: 2026 Half-Wheel Infantry & Bench -->
+    <section class="section" data-category="infantry">
+      <div class="section-head">
+        <h2>03 · RoboMaster 2026 半舵步兵、工程自定义控制器与赛事录像</h2>
+        <span>STM32F407 + FreeRTOS · 动力学逆解 · RLS 功率控制 · 机械臂遥操作</span>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="media-wrap">
+            <video controls preload="metadata" playsinline src="videos/bili_tech_demo.mp4"></video>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>2026 半舵步兵高速飞坡与机动实机演示</h3>
+              <span class="season-tag tag-26">2026 赛季 · 实车</span>
+            </div>
+            <p>STM32F407 + FreeRTOS 三层解耦架构（1 kHz INS 与电机闭环），结合对角双舵轮动力学逆解、斜坡重力补偿、RLS 在线功率控制（误差 ≤ 1 W）与双 Pitch MIT 阻抗控制，实现高速冲坡与云台稳定保持。</p>
+            <div class="pills">
+              <span class="pill">动力学逆解</span>
+              <span class="pill">RLS 功率 ≤ 1 W</span>
+              <span class="pill">MIT 阻抗云台</span>
+              <span class="pill">30 Hz 陷波</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="media-wrap">
+            <video controls preload="metadata" playsinline src="videos/linkage_bench.mp4"></video>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>工程自定义控制器控制机械臂</h3>
+              <span class="season-tag tag-26">2026 赛季 · 遥操作</span>
+            </div>
+            <p>基于自研机械结构自定义控制器实时采集各关节编码器位姿，经低延迟串口/图传链路将末端目标位姿映射至工程机器人机械臂，在裁判客户端第一视角下完成实时主从遥操作控制验证。</p>
+            <div class="pills">
+              <span class="pill">自定义控制器</span>
+              <span class="pill">机械臂遥操作</span>
+              <span class="pill">运动学映射</span>
+              <span class="pill">实时通信</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" style="grid-column: 1 / -1;">
+          <div class="media-wrap" style="max-height: 460px;">
+            <video controls preload="metadata" playsinline src="videos/rm2026_red3_highlights.mp4"></video>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>RoboMaster 2026 高校联盟赛 · 红方三号步兵高光集锦（55s）</h3>
+              <span class="season-tag tag-26">2026 赛季 · 正式赛高光</span>
+            </div>
+            <p>从正式比赛录像中剪辑出我负责的红方三号半舵步兵第一视角与胜局高光片段：包含高速机动、功率动态约束、视觉自瞄跟随输出与最终绝杀。</p>
+            <div class="pills">
+              <span class="pill">红方三号步兵</span>
+              <span class="pill">高校联盟赛二等奖</span>
+              <span class="pill">步兵单项全国二等奖</span>
+              <span class="pill">55s 高光剪辑</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Awards Summary -->
+    <section class="section">
+      <div class="section-head">
+        <h2>04 · RoboMaster 荣誉奖项汇总</h2>
+        <span>2025 – 2026 两个赛季共 7 项赛事奖项</span>
+      </div>
+      <div class="awards-box">
+        <div>
+          <h4>RoboMaster 2026 赛季</h4>
+          <p>超级对抗赛全国赛三等奖 · 步兵单项全国二等奖 · 超级对抗赛区域赛二等奖 · 高校联盟赛二等奖</p>
+        </div>
+        <div>
+          <h4>RoboMaster 2025 赛季</h4>
+          <p>超级对抗赛全国赛三等奖 · 超级对抗赛区域赛二等奖 · 步兵对抗赛三等奖</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      舒晨俊 · 机器人运动控制与具身智能作品集 · 所有视频均已本地化内置，支持离线直接播放
+    </footer>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="放大预览" />
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const sections = document.querySelectorAll('section[data-category]');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const filter = tab.dataset.filter;
+        sections.forEach(sec => {
+          sec.classList.toggle('hidden', filter !== 'all' && sec.dataset.category !== filter);
+        });
+      });
+    });
+
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
